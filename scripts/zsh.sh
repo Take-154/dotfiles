@@ -1,13 +1,22 @@
 #!/bin/zsh
 
-[[ -d "$HOME/.zsh" ]] || mkdir "$HOME/.zsh"
-[[ -d "$HOME/.zsh/config" ]] || mkdir "$HOME/.zsh/config"
+if (( $+command[zsh] )); then
+    echo "zsh is not installed"
+    exit 1
+fi
 
-cd "$HOME/.zsh"
+mkdir -p ~/.zsh/config
 
-git clone https://github.com/sindresorhus/pure.git
+ln -s ~/.dotfiles/zsh/zshrc ~/.zshrc
 
-git clone https://github.com/zsh-users/zsh-autosuggestions
+git clone https://github.com/sindresorhus/pure.git \
+    ~/.zsh/pure
 
-git clone https://github.com/zsh-users/zsh-syntax-highlighting.git
+git clone https://github.com/zsh-users/zsh-autosuggestions \
+    ~/.zsh/zsh-autosuggestions
+
+git clone https://github.com/zsh-users/zsh-syntax-highlighting.git \
+    ~/.zsh/zsh-syntax-highlighting
+
+echo "local setting: ~/.zsh/config/"
 
