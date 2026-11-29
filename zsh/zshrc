@@ -2,7 +2,7 @@
 # Environmental variables
 ##############################
 
-export EDITOR=vim
+export EDITOR=nvim
 export VISUAL=$EDITOR
 export PAGER=less
 export LESS='-FR'
@@ -10,7 +10,7 @@ export LESS='-FR'
 WORDCHARS=${WORDCHARS//[\/=]}
 
 [[ -f "$HOME/.zsh/config/env.zsh" ]] &&
-	source "$HOME/.zsh/config/env.zsh"
+    source "$HOME/.zsh/config/env.zsh"
 
 ##############################
 # Options
@@ -59,8 +59,11 @@ zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 # Pure
 fpath+=($HOME/.zsh/pure)
 
-autoload -Uz promptinit
-promptinit
+autoload -Uz promptinit; promptinit
+
+[[ -n "$TMUX" ]] &&
+    zstyle :prompt:pure:host show no
+
 prompt pure
 
 ##############################
@@ -77,7 +80,7 @@ alias df='df -h'
 alias du='du -h'
 
 [[ -f "$HOME/.zsh/config/alias.zsh" ]] &&
-	source "$HOME/.zsh/config/alias.zsh"
+    source "$HOME/.zsh/config/alias.zsh"
 
 ##############################
 # Key-bindings
@@ -108,7 +111,7 @@ bindkey '^[OA' up-line-or-beginning-search
 bindkey '^[OB' down-line-or-beginning-search
 
 [[ -f "$HOME/.zsh/config/keybind.zsh" ]] &&
-	source "$HOME/.zsh/config/keybind.zsh"
+    source "$HOME/.zsh/config/keybind.zsh"
 
 ##############################
 # Plugins
@@ -120,4 +123,7 @@ source $HOME/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # zsh-syntax-highlighting
 source $HOME/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+[[ -f "$HOME/.zsh/config/plugin.zsh" ]] &&
+    source "$HOME/.zsh/config/pluginj.zsh"
 
