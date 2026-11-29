@@ -56,15 +56,20 @@ zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
 # Prompt
 ##############################
 
+if [[ -n "$TMUX" ]]; then
+    _SSH_CONNECTION_TMP=$SSH_CONNECTION
+    unset SSH_CONNECTION
+fi
+
 # Pure
 fpath+=($HOME/.zsh/pure)
 
 autoload -Uz promptinit; promptinit
 
-[[ -n "$TMUX" ]] &&
-    zstyle :prompt:pure:host show no
-
 prompt pure
+
+SSH_CONNECTION=$_SSH_CONNECTION_TMP
+unset _SSH_CONNECTION_TMP
 
 ##############################
 # Aliases
@@ -125,5 +130,5 @@ source $HOME/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
 source $HOME/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 [[ -f "$HOME/.zsh/config/plugin.zsh" ]] &&
-    source "$HOME/.zsh/config/pluginj.zsh"
+    source "$HOME/.zsh/config/plugin.zsh"
 
