@@ -2,6 +2,9 @@
 # Environmental variables
 ##############################
 
+typeset -U path
+path=("$HOME/.local/bin" $path)
+
 export EDITOR=nvim
 export VISUAL=$EDITOR
 export PAGER=less
