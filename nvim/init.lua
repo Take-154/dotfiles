@@ -41,10 +41,30 @@ vim.api.nvim_set_hl(0, "Whitespace", {
 })
 
 -- ステータスラインを右寄せ・背景透過
-vim.opt.cmdheight = 0
+local mode_names = {
+    n = "NORMAL",
+    i = "INSERT",
+    v = "VISUAL",
+    V = "V-LINE",
+    ["\22"] = "V-BLOCK",
+    R = "REPLACE",
+    c = "COMMAND",
+}
+
+function _G.statusline_mode()
+    local mode = vim.api.nvim_get_mode().mode
+    if mode == "n" then
+        return ""
+    end
+    local name = mode_names[mode] or mode
+    return "-- " .. name .. " --"
+end
+
+vim.opt.showmode = false
 vim.opt.laststatus = 3
--- vim.opt.statusline = "%=%t %m %l,%c %P"
-vim.opt.statusline = "%=%t %m [%{mode()}] %l,%c %P"
+vim.opt.cmdheight = 0
+
+vim.opt.statusline = "%{v:lua.statusline_mode()}%=%t %m %l,%c %P"
 
 vim.api.nvim_set_hl(0, "StatusLine", {
     bg = "NONE",
