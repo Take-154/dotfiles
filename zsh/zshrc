@@ -94,12 +94,9 @@ alias du='du -h'
 # Key-bindings
 ##############################
 
+zmodload zsh/complist
+
 bindkey -e
-bindkey '^?' backward-delete-char
-bindkey '^H' backward-kill-word
-bindkey '^[[3;5~' kill-word
-bindkey '^[[1;5D' emacs-backward-word
-bindkey '^[[1;5C' emacs-forward-word
 
 # History prefix search
 autoload -Uz up-line-or-beginning-search
@@ -111,13 +108,35 @@ zle -N down-line-or-beginning-search
 # Tab キーで補完候補を選択
 bindkey '^I' complete-word
 
-# CSI
+# Shift + Tab
+bindkey -M menuselect '^[[Z' reverse-menu-complete
+[[ -n ${terminfo[kcbt]} ]] && bindkey -M menuselect "${terminfo[kcbt]}" reverse-menu-complete
+
+# Backspace
+bindkey '^?' backward-delete-char
+bindkey '^H' backward-kill-word
+
+# Delete
+bindkey '^[[3~' delete-char
+[[ -n ${terminfo[kdch1]} ]] && bindkey "${terminfo[kdch1]}" delete-char
+
+# Ctrl + Delete
+bindkey '^[[3;5~' kill-word
+[[ -n ${terminfo[kDC5]} ]] && bindkey "${terminfo[kDC5]}" kill-word
+
+# Up / Down (CSI / SS3)
 bindkey '^[[A' up-line-or-beginning-search
 bindkey '^[[B' down-line-or-beginning-search
-# SS3
 bindkey '^[OA' up-line-or-beginning-search
 bindkey '^[OB' down-line-or-beginning-search
 
+# Left / Right
+bindkey '^[[1;5D' emacs-backward-word
+bindkey '^[[1;5C' emacs-forward-word
+[[ -n ${terminfo[kLFT5]} ]] && bindkey "${terminfo[kLFT5]}" emacs-backward-word
+[[ -n ${terminfo[kRIT5]} ]] && bindkey "${terminfo[kRIT5]}" emacs-forward-word
+
+# local setting 
 [[ -f "$HOME/.zsh/config/keybind.zsh" ]] &&
     source "$HOME/.zsh/config/keybind.zsh"
 
@@ -134,4 +153,6 @@ source $HOME/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 [[ -f "$HOME/.zsh/config/plugin.zsh" ]] &&
     source "$HOME/.zsh/config/plugin.zsh"
+
+return 0
 
