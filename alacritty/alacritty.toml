@@ -1,0 +1,23 @@
+[env]
+TERM = "xterm-256color"
+
+[font]
+normal = { family = "Hack" }
+size = 11.75
+
+[mouse]
+hide_when_typing = true
+
+[terminal]
+osc52 = "OnlyCopy"
+
+[window]
+opacity = 0.85
+
+[general]
+import = [
+    "~/.config/alacritty/keybindings.toml",
+    "~/.config/alacritty/theme.toml",
+    "~/.config/alacritty/local.toml"
+]
+

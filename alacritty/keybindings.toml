@@ -1,0 +1,10 @@
+[keyboard]
+bindings = [
+    { key = "N", mods = "Control|Shift", action = "CreateNewWindow" },
+    { key = "Q", mods = "Control|Shift", action = "Quit" },
+    { key = "0", mods = "Control", action = "ResetFontSize" },
+    { key = "+", mods = "Control|Shift", action = "IncreaseFontSize" },
+    { key = "-", mods = "Control", action = "DecreaseFontSize" },
+    { key = "F11", action = "ToggleFullscreen" }
+]
+
