@@ -75,7 +75,7 @@ if [[ -n "$TMUX" ]]; then
 fi
 
 ##############################
-# Aliases
+# Aliases & Utility functions
 ##############################
 
 alias ls='ls --color=auto'
@@ -86,6 +86,15 @@ alias lla='ls -al'
 alias grep='grep -E --color=auto'
 alias df='df -h'
 alias du='du -h'
+
+clip() {
+    setopt localoptions pipefail
+    [[ $1 == --help || $1 == --version ]] && { cat "$@"; return; }
+    local data
+    data=$(cat "$@" | base64) || return
+    data=${data//$'\r'/}
+    printf '\e]52;c;%s\a' "${data//$'\n'/}" > /dev/tty
+}
 
 [[ -f "$HOME/.zsh/config/alias.zsh" ]] &&
     source "$HOME/.zsh/config/alias.zsh"
