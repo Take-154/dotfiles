@@ -5,6 +5,8 @@ bindings = [
     { key = "0", mods = "Control", action = "ResetFontSize" },
     { key = "+", mods = "Control|Shift", action = "IncreaseFontSize" },
     { key = "-", mods = "Control", action = "DecreaseFontSize" },
+    { key = "Backspace", chars = "\u007f" },
+    { key = "Backspace", mods = "Control", chars = "\u0008" },
     { key = "F11", action = "ToggleFullscreen" }
 ]
 

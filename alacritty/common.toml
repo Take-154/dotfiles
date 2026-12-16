@@ -1,0 +1,14 @@
+# function
+[env]
+TERM = "xterm-256color"
+
+[terminal]
+osc52 = "OnlyCopy"
+
+# visual
+[mouse]
+hide_when_typing = true
+
+[window]
+opacity = 0.85
+
