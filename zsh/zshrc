@@ -86,6 +86,7 @@ alias lla='ls -al'
 alias grep='grep -E --color=auto'
 alias df='df -h'
 alias du='du -h'
+alias sed='sed -E'
 
 clip() {
     setopt localoptions pipefail
